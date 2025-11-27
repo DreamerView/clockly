@@ -7,9 +7,9 @@
                 <div class="col-xl-3 col-lg-4 col-md-6" v-for="item in worldClock.world_clock">
                     <div class="bg-body rounded-4 w-100 border px-3 py-4 text-center d-flex flex-column gap-2 h-100">
                         <component 
-                            v-if="item.timezone"
-                            :is="Clock"
+                            :is="item.timezone ? Clock : null" 
                             :timezone="item.timezone"
+                            :key="item.id"
                         />
                         <p class="m-0 fw-light">{{ item.name || "Unknown" }}, {{ item.country || "Unknown" }}</p>
                         <p class="m-0"><i class="bi bi-clock-history"></i> {{item.timezone && getAppleDayOffsetLabel(item.timezone) }}</p>

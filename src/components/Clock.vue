@@ -1,20 +1,21 @@
 <script setup>
-import { onMounted, ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import { clock, css, flipClock, theme } from "flipclock";
 import { getTimezoneDate } from "../utils/getTimezoneDate";
 
 const props = defineProps({
-    timezone:String
-})
+  timezone: String,
+});
 
 const clockRef = ref(null);
+let instance = null;
 
 onMounted(() => {
-  flipClock({
+  instance = flipClock({
     parent: clockRef.value,
     face: clock({
       date: getTimezoneDate(props.timezone),
-      format: "[HH]:[mm]"
+      format: "[HH]:[mm]",
     }),
     theme: theme({
       dividers: ":",
@@ -23,6 +24,12 @@ onMounted(() => {
       }),
     }),
   });
+});
+
+onUnmounted(() => {
+  if (instance && instance.destroy) {
+    instance.destroy(); // <– обязательно!
+  }
 });
 </script>
 
