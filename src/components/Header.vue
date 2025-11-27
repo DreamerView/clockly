@@ -1,6 +1,6 @@
 <template>
     <header class="container mt-3">
-        <div class="row g-4">
+        <div class="row align-items-center g-4">
             <div class="col-lg-6 col-6 order-lg-1 order-1">
                 <Logo />
             </div>
